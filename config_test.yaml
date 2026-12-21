@@ -1,0 +1,7 @@
+resume_file : model
+batch_size : 8
+outf : './exp/'
+gpu_ids : '0'
+patch_size : 32
+model_description : 'FW-SAT'
+upscale_factor : 4

@@ -1,0 +1,84 @@
+# ============================================================
+# 基础设置
+# ============================================================
+
+gpu_id: "1"
+seed: 42
+
+# 数据根目录
+# 按你的真实路径修改
+data_root: data/data1
+
+# 输出目录
+outf: outputs/aligned_training
+
+# 断点恢复；从头训练可设为空字符串
+resume_file: ""
+
+
+upscale_factor: 8
+
+patch_size: 32
+
+batch_size: 4
+
+augment: true
+
+# 关键：0.0 表示不生成任何错位
+train_misalign_probability: 0.0
+
+# 该参数在 probability=0.0 时不会生效
+# 保留 mixed 即可
+train_misalign_level: mixed
+
+# 关闭局部弹性形变
+train_use_elastic: false
+
+# 是否预加载数据
+preload_train_data: false
+
+
+val_misalign_levels:
+  - aligned
+
+# 使用 aligned 验证集选择最佳模型
+primary_val_level: aligned
+
+val_use_elastic: false
+val_seed: 42
+
+# ============================================================
+# DataLoader
+# ============================================================
+
+train_num_workers: 4
+val_num_workers: 4
+
+# ============================================================
+# 优化器与训练迭代
+# ============================================================
+
+init_lr: 0.0001
+min_lr: 0.000001
+
+end_epoch: 100
+iterations_per_epoch: 1000
+val_interval: 1000
+log_interval: 100
+
+
+save_after_iter: 90000
+
+# 梯度裁剪；0 表示关闭
+max_grad_norm: 0.0
+
+
+loss_weights:
+  l1: 7.0
+  ssim: 1.0
+  perceptual: 0.15
+  texture: 0.2
+
+
+swanlab_enabled: True
+swanlab_project: achieve

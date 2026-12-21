@@ -1,0 +1,82 @@
+# ============================================================
+# 基础设置
+# ============================================================
+
+gpu_id: "0"
+seed: 42
+
+data_root: data/data1
+outf: outputs/misaligned_mixed
+resume_file: ""
+
+# ============================================================
+# 数据设置
+# ============================================================
+
+upscale_factor: 8
+patch_size: 32
+batch_size: 4
+
+augment: true
+
+train_misalign_probability: 0.8
+train_misalign_level: medium
+train_use_affine: true
+train_use_elastic: true
+
+samples_per_image: 4
+preload_train_data: false
+
+train_num_workers: 4
+val_num_workers: 4
+
+# ============================================================
+# 验证设置
+# ============================================================
+
+val_misalign_levels:
+  - aligned
+  - easy
+  - medium
+  - hard
+
+val_use_affine: true
+val_use_elastic: true
+val_seed: 42
+
+primary_val_level: hard
+
+# ============================================================
+# 优化设置
+# ============================================================
+
+init_lr: 0.0001
+min_lr: 0.000001
+
+end_epoch: 100
+iterations_per_epoch: 1000
+total_iterations: 100000
+
+log_interval: 100
+val_interval: 1000
+save_after_iter: 90000
+
+max_grad_norm: 0.0
+
+# ============================================================
+# 损失设置
+# ============================================================
+
+loss_weights:
+  l1: 7.0
+  ssim: 1.0
+  perceptual: 0.15
+  texture: 0.2
+
+# ============================================================
+# 日志设置
+# ============================================================
+
+swanlab_enabled: False
+swanlab_project: UGIR
+SWANLAB_API_KEY: "b4xwxClvNtSaeZjzLWnBW"

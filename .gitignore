@@ -1,0 +1,25 @@
+# 指定忽略的目录
+data/
+data1/
+exp/
+outputs/
+results/
+results_bicubic/
+bicubic_results_x4/
+prior/
+prior1/
+swanlog/
+clip_model/
+
+# Python 缓存与常见大文件/日志/编辑器文件
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.log
+.env
+.vscode/
+.idea/
+.DS_Store
